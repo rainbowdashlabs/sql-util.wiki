@@ -1,5 +1,10 @@
 To create queries we will use the query builder. This is a simple form of executing simple queries.
 
+# Why use the query builder?
+Before I make a long talk about how much nicer the syntax and code is let me simple show you a comparison:
+
+
+
 # Configuration
 
 We will set a default configuration for our query builder. That will make it much easier for us and will avoid of code
@@ -66,7 +71,7 @@ public class MyQueries extends QueryFactoryHolder {
      * @param id id to retrieve
      * @return An optional holding a result if found.
      */
-    public CompletableFuture<Result> getResult(int id) {
+    public CompletableFuture<Optional<Result>> getResult(int id) {
         // We want to have a class of type Result.
         return builder(Result.class)
                 // We define our query
@@ -74,7 +79,7 @@ public class MyQueries extends QueryFactoryHolder {
                 // The param builder will set the parameters in the order you define them
                 .paramsBuilder(stmt -> stmt.setInt(id))
                 // We map our current row to a result.
-                .readRows(rs -> new Result(rs.getString("result")))
+                .readRow(rs -> new Result(rs.getString("result")))
                 // We retrieve only the first result we get.
                 .first();
     }
@@ -92,7 +97,7 @@ public class MyQueries extends QueryFactoryHolder {
                 // We skip the parameter assignment
                 .emptyParams()
                 // We map our current row to a result.
-                .readRows(rs -> new Result(rs.getString("result")))
+                .readRow(rs -> new Result(rs.getString("result")))
                 // We retrieve only the first result we get.
                 .all();
     }
