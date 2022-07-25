@@ -104,8 +104,8 @@ public class MyQueries extends QueryFactoryHolder {
      * @return true if result was present and got deleted
      */
     public CompletableFuture<Boolean> deleteResult(int id) {
-        // We want to have a class of type Result.
-        builder(Result.class)
+        // We want to delete. We leave the expected class empty.
+        builder()
                 // We define our query
                 .query("DELETE FROM results WHERE id = ?")
                 // We skip the parameter assignment
@@ -126,8 +126,8 @@ public class MyQueries extends QueryFactoryHolder {
      * @return true if result was present and got updated
      */
     public CompletableFuture<Boolean> updateResult(int id, String newValue) {
-        // We want to have a class of type Result.
-        builder(Result.class)
+        // We want to update. We leave the expected class empty.
+        builder()
                 // We define our query
                 .query("UPDATE results SET result = ? WHERE id = ?")
                 // We skip the parameter assignment
@@ -154,6 +154,8 @@ otherwise in the [QueryStage](#QueryStage)
 The `ConfigurationStage` allows you to set your `QueryBuilderConfig`.
 
 You can apply your configuration here or just use the default config.
+
+This stage is only available when using the builder outside a `QueryFactoryHolder`.
 
 ### QueryStage
 
